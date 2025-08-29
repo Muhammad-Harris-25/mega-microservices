@@ -157,7 +157,7 @@ spec:
     - name: http
       port: 80
       targetPort: 3000
-      nodePort: 30092
+      nodePort: 30099
 
 ---
 apiVersion: v1
