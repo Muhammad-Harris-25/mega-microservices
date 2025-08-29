@@ -1,0 +1,643 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: mega-15
+  labels:
+    app: api-gateway
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: haris25/api-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "API Gateway"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  namespace: mega-15
+  labels:
+    app: auth
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+        - name: auth
+          image: haris25/auth:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Auth Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: users
+  namespace: mega-15
+  labels:
+    app: users
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: users
+  template:
+    metadata:
+      labels:
+        app: users
+    spec:
+      containers:
+        - name: users
+          image: haris25/users:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Users Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: products
+  namespace: mega-15
+  labels:
+    app: products
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: products
+  template:
+    metadata:
+      labels:
+        app: products
+    spec:
+      containers:
+        - name: products
+          image: haris25/products:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Products Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+  namespace: mega-15
+  labels:
+    app: orders
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders
+  template:
+    metadata:
+      labels:
+        app: orders
+    spec:
+      containers:
+        - name: orders
+          image: haris25/orders:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Orders Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  namespace: mega-15
+  labels:
+    app: payments
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      containers:
+        - name: payments
+          image: haris25/payments:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Payments Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory
+  namespace: mega-15
+  labels:
+    app: inventory
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventory
+  template:
+    metadata:
+      labels:
+        app: inventory
+    spec:
+      containers:
+        - name: inventory
+          image: haris25/inventory:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Inventory Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notifications
+  namespace: mega-15
+  labels:
+    app: notifications
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notifications
+  template:
+    metadata:
+      labels:
+        app: notifications
+    spec:
+      containers:
+        - name: notifications
+          image: haris25/notifications:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Notifications Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search
+  namespace: mega-15
+  labels:
+    app: search
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search
+  template:
+    metadata:
+      labels:
+        app: search
+    spec:
+      containers:
+        - name: search
+          image: haris25/search:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Search Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews
+  namespace: mega-15
+  labels:
+    app: reviews
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reviews
+  template:
+    metadata:
+      labels:
+        app: reviews
+    spec:
+      containers:
+        - name: reviews
+          image: haris25/reviews:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Reviews Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carts
+  namespace: mega-15
+  labels:
+    app: carts
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: carts
+  template:
+    metadata:
+      labels:
+        app: carts
+    spec:
+      containers:
+        - name: carts
+          image: haris25/carts:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Carts Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wishlist
+  namespace: mega-15
+  labels:
+    app: wishlist
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wishlist
+  template:
+    metadata:
+      labels:
+        app: wishlist
+    spec:
+      containers:
+        - name: wishlist
+          image: haris25/wishlist:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Wishlist Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping
+  namespace: mega-15
+  labels:
+    app: shipping
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shipping
+  template:
+    metadata:
+      labels:
+        app: shipping
+    spec:
+      containers:
+        - name: shipping
+          image: haris25/shipping:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Shipping Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics
+  namespace: mega-15
+  labels:
+    app: analytics
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: analytics
+  template:
+    metadata:
+      labels:
+        app: analytics
+    spec:
+      containers:
+        - name: analytics
+          image: haris25/analytics:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Analytics Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: support
+  namespace: mega-15
+  labels:
+    app: support
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: support
+  template:
+    metadata:
+      labels:
+        app: support
+    spec:
+      containers:
+        - name: support
+          image: haris25/support:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: SERVICE_NAME
+              value: "Support Service"
+            - name: VERSION
+              value: "v1"
+            - name: COMMON_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: common-config
+                  key: COMMON_MESSAGE
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

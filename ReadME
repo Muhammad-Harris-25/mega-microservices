@@ -1,0 +1,30 @@
+# Mega Microservices (15x Node.js) — DevOps Demo
+
+This repository contains **15 minimal Node.js microservices** with Dockerfiles, Kubernetes manifests (NodePort Services), and a Jenkins pipeline that:
+1) builds each service image, 2) pushes to Docker Hub, and 3) deploys to your Rancher-managed cluster.
+
+## Quick start
+
+1. Create two Jenkins credentials:
+   - **docker-hub-cred** (Username/Password for Docker Hub)
+   - **cluster-ip** (Kubeconfig credential or Kubernetes CLI credential usable by `withKubeConfig`)
+
+2. In Jenkins, create a Multibranch Pipeline or Pipeline job pointing to this repo. The included `Jenkinsfile` will:
+   - Log in to Docker Hub
+   - Build/push images for all services
+   - `kubectl apply` the manifests to namespace **mega-15**
+   - Update deployments to the new commit tag and wait for rollouts
+
+3. After deploy, access any microservice at:
+   ```
+   http://<any-k8s-node-ip>:<nodePort>
+   ```
+   Example: API Gateway → `http://<node-ip>:30080`
+
+### Services
+api-gateway, auth, users, products, orders, payments, inventory, notifications, search, reviews, carts, wishlist, shipping, analytics, support
+
+### Notes
+- Kubernetes Services use **NodePort** (range 30080–30094).
+- Manifests use placeholder `__DOCKERHUB_USER__`; the Jenkinsfile replaces it automatically with your Docker Hub username at deploy time.
+- Update the namespace in `k8s/namespace.yaml` and in `Jenkinsfile` (env `NAMESPACE`) if you prefer a different name.

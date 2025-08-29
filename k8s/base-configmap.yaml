@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: common-config
+  namespace: mega-15
+data:
+  COMMON_MESSAGE: "Welcome to Mega 15 Microservices"
+  LOG_LEVEL: "info"
